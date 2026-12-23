@@ -1,40 +1,32 @@
-<h3>Zxing Barcode Scanner</h3>
-@for (allowedFormat of allowedFormats; track allowedFormat) {
-  <span>{{ getName(allowedFormat) }} </span>
-}
- @if(hasDevices)
- {
-   <div >
-     <label for="deviceSelect">Choose Camera:</label>
-     <select id="deviceSelect" (change)="onDeviceSelectChange($event)">
-       <option *ngFor="let device of availableDevices" [value]="device.deviceId">
-         {{ device.label || 'Unknown Camera' }}
-        </option>
+<main>
+  <h1>ZXing Barcode Scanner</h1>
+
+  @if (hasDevices()) {
+    <div>
+      <label for="deviceSelect">Choose camera</label>
+      <select id="deviceSelect" [value]="selectedDeviceId()" (change)="onDeviceSelectChange($event)">
+        @for (device of availableDevices(); track device.deviceId) {
+          <option [value]="device.deviceId">{{ device.label || 'Camera' }}</option>
+        }
       </select>
     </div>
   }
-    
-<zxing-scanner
-  [formats]="allowedFormats"
-  [autostart]="true"
-  [device]="selectedDevice"
-  [autofocusEnabled]="true"
-  [tryHarder]="true"
-  [videoConstraints]="videoConstraints"
-  (scanSuccess)="onCodeResult($event)"
-  (camerasFound)="onCamerasFound($event)"
-  (camerasNotFound)="onHasDevices(false)"
-  (scanError)="onError($event)"
-></zxing-scanner>
 
- @if(scannedResult.length > 0)
- {
-   <div>
-     <h3>Scanned Codes:</h3>
-     <ul>
-       @for (code of scannedResult; track code) {
-         <li>{{ code }}</li>
-       }
-     </ul>
-   </div>
- }
+  <video #video autoplay muted playsinline aria-label="Barcode camera preview"></video>
+  <canvas #canvas aria-hidden="true"></canvas>
+
+  @if (errorMessage()) {
+    <p role="alert">{{ errorMessage() }}</p>
+  }
+
+  @if (scannedResults().length > 0) {
+    <section>
+      <h2>Scanned codes</h2>
+      <ul>
+        @for (code of scannedResults(); track code) {
+          <li>{{ code }}</li>
+        }
+      </ul>
+    </section>
+  }
+</main>

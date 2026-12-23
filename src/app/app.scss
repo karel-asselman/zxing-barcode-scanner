@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+select {
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+video {
+  width: 100%;
+  max-height: 32rem;
+  background: #111;
+  object-fit: contain;
+}
+
+canvas {
+  display: none;
+}
+
+[role='alert'] {
+  color: #b42318;
+}
+
+ul {
+  overflow-wrap: anywhere;
+}
